@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>R. V. INTERIOR — Furniture, Civil Work & Painting</title>
+  <style>
+    /* ====== Base / Reset ====== */
+    *{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#fffaf5;
+      --accent:#c09e68;
+      --dark:#222;
+      --muted:#7a7a7a;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 6px 22px rgba(0,0,0,0.08);
+    }
+    html{scroll-behavior:smooth}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:var(--dark);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{display:block;max-width:100%;height:auto}
+
+    /* ====== HEADER ====== (clean, not fixed) */
+    header{
+      text-align:center;
+      padding:2rem 1rem 1.2rem;
+      border-bottom:1px solid rgba(0,0,0,0.04);
+      background:transparent;
+    }
+    header h2{font-size:0.95rem;color:var(--accent);letter-spacing:1px}
+    header h1{font-size:2rem;color:var(--dark);margin-top:.3rem;font-weight:700;letter-spacing:.6px}
+    nav{margin-top:0.9rem}
+    nav a{margin:0 14px;color:var(--muted);font-weight:500;font-size:.95rem;transition:.18s}
+    nav a:hover{color:var(--accent)}
+
+    /* ====== HERO (parallax) ====== */
+    .hero{
+      position:relative;
+      min-height:74vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      color:#fff;
+      overflow:hidden;
+      padding:2rem 1rem;
+      background-image:url('26 Law Office Design Small.jfif');
+      background-size:cover;
+      background-position:center;
+      background-attachment:fixed; /* parallax on desktop */
+    }
+    /* overlay + blur */
+    .hero::before{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.4));
+      backdrop-filter: blur(4px);
+      z-index:0;
+    }
+    .hero-inner{
+      position:relative;z-index:1;max-width:960px;padding:1rem 1.5rem;
+      animation: introFade 1.2s ease both;
+    }
+    @keyframes introFade{
+      from{opacity:0;transform:translateY(16px)}
+      to{opacity:1;transform:none}
+    }
+    .hero-inner h2{font-size:2.6rem;line-height:1.02;margin-bottom:.6rem}
+    .hero-inner p{color:rgba(255,255,255,0.92);margin-bottom:1.2rem;font-size:1.05rem}
+    .btn-primary{background:var(--accent);color:#111;padding:12px 20px;border-radius:8px;font-weight:600;display:inline-block;transition:transform .14s}
+    .btn-primary:hover{transform:translateY(-3px);filter:brightness(.98)}
+
+    /* ====== SECTIONS ====== */
+    section{padding:3.25rem 1rem}
+    .container{max-width:1100px;margin:0 auto;padding:0 1rem}
+
+    h2.section-title{font-size:1.9rem;color:var(--dark);margin-bottom:1rem;text-align:center}
+    p.lead{max-width:900px;margin:0.3rem auto 1.2rem;color:var(--muted);text-align:center}
+
+    /* ====== Services Grid (clickable cards) ====== */
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:1.2rem;
+      margin-top:1.4rem;
+    }
+    .card{
+      background:#fff;border-radius:12px;padding:14px;box-shadow:var(--card-shadow);cursor:pointer;transition:transform .16s,box-shadow .16s;
+      display:flex;flex-direction:column;align-items:center;text-align:center;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,0.12)}
+    .card img{width:100%;height:150px;object-fit:cover;border-radius:8px;margin-bottom:10px}
+    .card h3{font-size:1.01rem;color:var(--dark);margin-top:6px}
+
+    /* ====== BEFORE-AFTER SLIDER ====== */
+    .ba-wrap{max-width:1000px;margin:1.25rem auto;padding:1rem;border-radius:12px;background:linear-gradient(180deg,#fff,#fffaf5);box-shadow:var(--card-shadow)}
+    .ba{position:relative;overflow:hidden;border-radius:10px}
+    .ba img{width:100%;display:block;height:420px;object-fit:cover}
+    .ba .handle{
+      position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:92%;background:rgba(255,255,255,0.6);border-radius:4px;cursor:ew-resize;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .ba .handle::after{
+      content:"";
+      width:50px;height:50px;border-radius:50%;background:var(--accent);box-shadow:0 6px 18px rgba(0,0,0,0.18);
+      display:block;
+    }
+    .ba .top{position:absolute;left:0;top:0;height:100%;width:50%;overflow:hidden}
+    .ba .top img{position:relative;left:0;top:0}
+    .ba .label{position:absolute;left:12px;top:12px;background:rgba(0,0,0,0.45);color:#fff;padding:6px 10px;border-radius:6px;font-weight:600}
+
+    /* ====== TESTIMONIALS CAROUSEL ====== */
+    .testi{max-width:900px;margin:0 auto}
+    .testi-list{display:flex;gap:1rem;overflow:hidden;align-items:center}
+    .testi-card{min-width:100%;flex-shrink:0;background:#fff;border-radius:12px;padding:18px;box-shadow:var(--card-shadow)}
+    .testi-card p{color:var(--muted);margin-bottom:.8rem}
+    .testi-card h4{font-size:1rem;color:var(--dark);font-weight:700}
+    .testi-controls{text-align:center;margin-top:.8rem}
+    .dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#ddd;margin:0 6px;cursor:pointer}
+    .dot.active{background:var(--accent)}
+
+    /* ====== LIGHTBOX (main gallery) ====== */
+    .lightbox{
+      display:none;position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:20000;align-items:center;justify-content:center;flex-direction:column;padding:18px;
+      animation:fadein .28s ease;
+    }
+    .lb-main{max-width:88%;max-height:72%;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+    .lb-main img{width:100%;height:auto;border-radius:10px;display:block;object-fit:contain}
+    .lb-close{position:absolute;top:18px;right:22px;color:#fff;font-size:34px;cursor:pointer}
+    .lb-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:44px;cursor:pointer;padding:12px;user-select:none}
+    .lb-arrow.left{left:18px}.lb-arrow.right{right:18px}
+    .thumb-row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center;max-width:95%}
+    .thumb-row img{width:80px;height:56px;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.7;border:2px solid transparent}
+    .thumb-row img.active{opacity:1;border-color:var(--accent)}
+
+    /* ====== CONTACT, FOOTER ====== */
+    .contact{background:linear-gradient(180deg,#fffaf5,#f5ede3);text-align:center;padding:2.2rem 1rem}
+    .contact h2{color:var(--accent);margin-bottom:.6rem}
+    .contact p{color:var(--dark)}
+    footer{background:#f0e4d4;padding:14px;text-align:center;color:#444;font-weight:600}
+
+    /* ====== Floating Buttons & Mobile Footer Bar ====== */
+    .float-btn{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px;z-index:30000;box-shadow:0 8px 26px rgba(0,0,0,0.18);transition:transform .14s}
+    .float-call{background:#28a745;right:22px}
+    .float-chat{background:#25d366;right:88px}
+    .float-quote{background:var(--accent);right:154px;color:#111}
+    .float-btn:hover{transform:scale(1.08)}
+    /* mobile sticky contact bar */
+    .sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;background:#111;padding:10px 12px;z-index:30001;color:#fff;align-items:center;justify-content:space-around}
+    .sticky-bar a{display:flex;flex-direction:column;align-items:center;font-size:14px;color:#fff;text-decoration:none}
+    .sticky-bar span{font-size:18px;margin-bottom:4px}
+    /* back-to-top */
+    .to-top{position:fixed;right:22px;bottom:95px;background:#222;color:#fff;padding:10px;border-radius:8px;display:none;z-index:30002;cursor:pointer}
+
+    /* ====== Responsive tweaks ====== */
+    @media (max-width:900px){
+      .hero{background-attachment:scroll} /* disable parallax on smaller */
+      .ba img{height:300px}
+    }
+    @media (max-width:640px){
+      .thumbnails img{width:60px;height:45px}
+      .card img{height:120px}
+      .float-quote{display:none}
+      .float-chat{right:88px}
+      .float-call{right:22px}
+      .sticky-bar{display:flex}
+      .to-top{right:22px;bottom:160px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h2>|| OM SWAMI SARNAM ||</h2>
+    <h1>R. V. INTERIOR</h1>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#beforeafter">Before / After</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero" aria-label="Hero - RV Interior">
+    <div class="hero-inner">
+      <h2>Transforming Spaces with Precision & Style</h2>
+      <p class="lead">Office & home interiors, custom furniture, painting and civil work — craftsmanship that lasts.</p>
+      <a class="btn-primary" href="#services">See Our Work</a>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="container">
+    <h2 class="section-title">Our Services</h2>
+    <p class="lead">Click any service to view gallery & more photos.</p>
+
+    <div class="grid">
+      <div class="card" onclick="openGallery('furniture')">
+        <img src="WhatsApp Image 2025-11-06 at 11.31.56 AM (1).jpeg" alt="Furniture work">
+        <h3>Furniture Work</h3>
+      </div>
+
+      <div class="card" onclick="openGallery('office')">
+        <img src="WhatsApp Image 2025-11-06 at 11.31.55 AM (1).jpeg" alt="Office">
+        <h3>Office Interiors</h3>
+      </div>
+
+      <div class="card" onclick="openGallery('home')">
+        <img src="WhatsApp Image 2025-11-06 at 11.31.56 AM (2).jpeg" alt="Home Interiors">
+        <h3>Home Interiors</h3>
+      </div>
+
+      <div class="card" onclick="openGallery('painting')">
+        <img src="WhatsApp Image 2025-11-06 at 11.31.56 AM (3).jpeg" alt="Painting & Civil">
+        <h3>Painting & Civil Work</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE / AFTER -->
+  <section id="beforeafter" class="container">
+    <h2 class="section-title">Before & After</h2>
+    <p class="lead">See a transformation example. Drag the handle to compare.</p>
+
+    <div class="ba-wrap">
+      <div class="ba" id="ba">
+        <!-- bottom image -->
+        <img src="WhatsApp Image 2025-11-06 at 11.31.55 AM.jpeg" alt="Before (bottom)">
+        <!-- top clipped image -->
+        <div class="top" id="baTop">
+          <img src="WhatsApp Image 2025-11-06 at 11.31.56 AM (1).jpeg" alt="After (top)">
+        </div>
+        <div class="handle" id="baHandle" title="Drag to compare"></div>
+        <div class="label">Before ↔ After</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="container">
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="lead">Real feedback from clients we've worked with.</p>
+
+    <div class="testi">
+      <div class="testi-list" id="testiList">
+        <div class="testi-card">
+          <p>"RV Interior transformed our office on time and within budget. Professional, neat and highly recommended."</p>
+          <h4>— Rohit P., Office Manager</h4>
+        </div>
+        <div class="testi-card">
+          <p>"We got a beautiful living room setup. Excellent furniture finish and perfect installation. Thank you!"</p>
+          <h4>— Sneha M., Home Owner</h4>
+        </div>
+        <div class="testi-card">
+          <p>"Quick response, high quality painting and civil repairs. Attention to detail is superb."</p>
+          <h4>— Kunal S., Builder</h4>
+        </div>
+      </div>
+
+      <div class="testi-controls" id="testiDots"></div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX (Gallery / Slider with thumbnails) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+    <span class="lb-close" id="lbClose" title="Close">&times;</span>
+    <span class="lb-arrow left" onclick="changeImage(-1)" title="Previous">&#10094;</span>
+    <div class="lb-main" id="lbMain"><img id="lbImg" src="" alt="Gallery image"></div>
+    <span class="lb-arrow right" onclick="changeImage(1)" title="Next">&#10095;</span>
+
+    <div class="thumb-row" id="thumbRow"></div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <p><b>📍 Address:</b> Off. & Workshop Pathanwadi, Arey Powai Road, Nr. Ration Shop, Filter Pada, Mumbai - 87</p>
+      <p><b>📞 Mobile:</b> <a href="tel:+919820776113">+91 98207 76113</a> &nbsp;|&nbsp; <b>WhatsApp:</b> <a href="https://wa.me/919819152451">+91 98191 52451</a></p>
+      <p><b>📧 Email:</b> <a href="mailto:rameshvint@gmail.com">rameshvint@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 || OM SWAMI SARNAM || R. V. INTERIOR — All Rights Reserved
+  </footer>
+
+  <!-- Floating Buttons -->
+  <a class="float-btn float-call" href="tel:+919820776113" title="Call">📞</a>
+  <a class="float-btn float-chat" href="https://wa.me/919819152451" title="WhatsApp">💬</a>
+  <a class="float-btn float-quote" href="javascript:toggleQuote()" title="Get Quote">📝</a>
+
+  <!-- Quote form popup (simple) -->
+  <div id="quotePopup" style="display:none;position:fixed;right:18px;bottom:95px;background:#fff;padding:14px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.18);z-index:30005;width:300px">
+    <h4 style="margin-bottom:9px;color:var(--accent)">Get a Quote</h4>
+    <input id="qName" placeholder="Your name" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #eee;border-radius:6px" />
+    <input id="qPhone" placeholder="Phone" style="width:100%;padding:8px;margin-bottom:8px;border:1px solid #eee;border-radius:6px" />
+    <textarea id="qMsg" rows="3" placeholder="Project details" style="width:100%;padding:8px;border:1px solid #eee;border-radius:6px;margin-bottom:8px"></textarea>
+    <button style="width:100%;background:var(--accent);padding:8px;border-radius:8px;border:none;font-weight:700" onclick="sendQuote()">Send on WhatsApp</button>
+  </div>
+
+  <!-- Sticky mobile contact bar -->
+  <div class="sticky-bar" id="stickyBar" aria-hidden="true">
+    <a href="tel:+919820776113"><span>📞</span>Call</a>
+    <a href="https://wa.me/919819152451"><span>💬</span>Chat</a>
+    <a href="javascript:toggleQuote()"><span>📝</span>Quote</a>
+  </div>
+
+  <!-- Back to top -->
+  <div class="to-top" id="toTop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+/* ============================
+   Galleries data (use your own files)
+   ============================ */
+const galleries = {
+  furniture:[
+    "WhatsApp Image 2025-11-06 at 11.31.55 AM.jpeg",
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM (1).jpeg",
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM.jpeg"
+  ],
+  office:[
+    "WhatsApp Image 2025-11-06 at 11.31.55 AM (1).jpeg",
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM (2).jpeg"
+  ],
+  home:[
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM (2).jpeg",
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM (3).jpeg"
+  ],
+  painting:[
+    "WhatsApp Image 2025-11-06 at 11.31.56 AM (3).jpeg",
+    "WhatsApp Image 2025-11-06 at 11.31.55 AM.jpeg"
+  ]
+};
+
+/* ============================
+   Lightbox (main gallery) logic
+   ============================ */
+let currentGallery = [];
+let currentIndex = 0;
+const lightbox = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+const thumbRow = document.getElementById('thumbRow');
+
+function openGallery(type){
+  currentGallery = galleries[type] || [];
+  if(!currentGallery.length) return;
+  currentIndex = 0;
+  renderLightbox();
+  lightbox.style.display = 'flex';
+  lightbox.setAttribute('aria-hidden','false');
+  document.body.style.overflow = 'hidden';
+}
+function renderLightbox(){
+  lbImg.src = currentGallery[currentIndex];
+  // thumbnails
+  thumbRow.innerHTML = '';
+  currentGallery.forEach((src, i)=>{
+    const t = document.createElement('img');
+    t.src = src;
+    if(i===currentIndex) t.classList.add('active');
+    t.onclick = ()=>{ currentIndex = i; renderLightbox(); };
+    thumbRow.appendChild(t);
+  });
+}
+function closeLightbox(){ lightbox.style.display = 'none'; lightbox.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+function changeImage(dir){
+  if(!currentGallery.length) return;
+  currentIndex = (currentIndex + dir + currentGallery.length) % currentGallery.length;
+  renderLightbox();
+}
+document.getElementById('lbClose').addEventListener('click', closeLightbox);
+document.addEventListener('keydown', (e)=>{
+  if(lightbox.style.display==='flex'){
+    if(e.key==='ArrowLeft') changeImage(-1);
+    if(e.key==='ArrowRight') changeImage(1);
+    if(e.key==='Escape') closeLightbox();
+  }
+});
+lightbox.addEventListener('click', (e)=>{ if(e.target===lightbox) closeLightbox(); });
+
+/* ============================
+   Before/After slider (drag)
+   ============================ */
+const ba = document.getElementById('ba');
+const baTop = document.getElementById('baTop');
+const baHandle = document.getElementById('baHandle');
+
+function setBAWidth(xPercent){
+  baTop.style.width = `${xPercent}%`;
+  baHandle.style.left = `calc(${xPercent}% - 2px)`; // compensate handle center
+}
+let dragging=false;
+function startDrag(e){
+  dragging = true;
+  handleDrag(e);
+  document.addEventListener('pointermove', handleDrag);
+  document.addEventListener('pointerup', stopDrag);
+}
+function handleDrag(e){
+  if(!dragging) return;
+  const rect = ba.getBoundingClientRect();
+  const x = (e.clientX - rect.left);
+  let percent = (x/rect.width)*100;
+  percent = Math.max(0,Math.min(100,percent));
+  setBAWidth(percent);
+}
+function stopDrag(){ dragging=false; document.removeEventListener('pointermove', handleDrag); document.removeEventListener('pointerup', stopDrag); }
+baHandle.addEventListener('pointerdown', startDrag);
+// initialize center
+setBAWidth(50);
+
+/* ============================
+   Testimonials carousel
+   ============================ */
+const testiList = document.getElementById('testiList');
+const testiDots = document.getElementById('testiDots');
+const testiCards = [...testiList.children];
+let testiIndex = 0;
+function renderTesti(){
+  testiList.style.transform = `translateX(-${testiIndex*100}%)`;
+  testiDots.innerHTML = '';
+  for(let i=0;i<testiCards.length;i++){
+    const d = document.createElement('span');
+    d.className = 'dot' + (i===testiIndex? ' active':'');
+    d.onclick = ()=>{ testiIndex = i; renderTesti(); };
+    testiDots.appendChild(d);
+  }
+}
+renderTesti();
+setInterval(()=>{ testiIndex = (testiIndex+1)%testiCards.length; renderTesti(); },4500);
+
+/* ============================
+   Back to top & sticky bar show/hide
+   ============================ */
+const toTop = document.getElementById('toTop');
+const stickyBar = document.getElementById('stickyBar');
+window.addEventListener('scroll', ()=>{
+  if(window.scrollY > 400) toTop.style.display = 'block'; else toTop.style.display = 'none';
+  // show sticky on mobile only when scrolled
+  if(window.innerWidth <= 640 && window.scrollY > 300) stickyBar.style.display = 'flex'; else stickyBar.style.display = 'none';
+});
+
+/* ============================
+   Quote popup / send via whatsapp
+   ============================ */
+function toggleQuote(){
+  const el = document.getElementById('quotePopup');
+  el.style.display = el.style.display === 'block' ? 'none' : 'block';
+}
+function sendQuote(){
+  const name = document.getElementById('qName').value || 'Client';
+  const phone = document.getElementById('qPhone').value || '';
+  const msg = document.getElementById('qMsg').value || 'Please share details';
+  const text = `Hello, I am ${name}\nPhone: ${phone}\nMessage: ${msg}`;
+  window.open(`https://wa.me/919819152451?text=${encodeURIComponent(text)}`, '_blank');
+  toggleQuote();
+}
+
+/* ============================
+   Small helper: close quote if clicking outside
+   ============================ */
+document.addEventListener('click', (e)=>{
+  const popup = document.getElementById('quotePopup');
+  const btn = document.querySelector('.float-quote');
+  if(!popup) return;
+  const withinPopup = popup.contains(e.target);
+  const isBtn = btn && btn.contains(e.target);
+  if(!withinPopup && !isBtn) popup.style.display = 'none';
+});
+</script>
+</body>
+</html>
